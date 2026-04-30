@@ -14,10 +14,8 @@ st.set_page_config(
 # ============================================
 # SOLUÇÃO 4: JAVASCRIPT PARA CORRIGIR O DROPDOWN
 # ============================================
-# Injetar JavaScript para garantir o estilo do dropdown
 st.markdown("""
 <script>
-// Aguarda o DOM carregar completamente
 document.addEventListener('DOMContentLoaded', function() {
     function styleDropdowns() {
         const dropdowns = document.querySelectorAll('[data-baseweb="menu"]');
@@ -69,19 +67,16 @@ document.addEventListener('DOMContentLoaded', function() {
 # ============================================
 st.markdown("""
 <style>
-    /* Fundo principal da aplicação */
     .stApp {
         background: linear-gradient(135deg, #e8f0fe 0%, #d4e4fc 100%);
     }
     
-    /* Fundo dos containers principais */
     .main > div {
         background-color: rgba(255, 255, 255, 0.95);
         border-radius: 12px;
         padding: 1rem;
     }
     
-    /* Sidebar */
     [data-testid="stSidebar"] {
         background: linear-gradient(180deg, #1a5276 0%, #1a3a5c 100%);
     }
@@ -90,12 +85,6 @@ st.markdown("""
         color: white !important;
     }
     
-    [data-testid="stSidebar"] select {
-        background-color: #2c5a7a !important;
-        color: white !important;
-    }
-    
-    /* Campos de input */
     .stTextInput input, .stTextArea textarea, .stNumberInput input {
         background-color: white !important;
         color: #1a1a1a !important;
@@ -103,7 +92,6 @@ st.markdown("""
         border-radius: 6px !important;
     }
     
-    /* Select box */
     .stSelectbox select {
         background-color: white !important;
         color: #1a1a1a !important;
@@ -111,13 +99,11 @@ st.markdown("""
         border-radius: 6px !important;
     }
     
-    /* Labels */
     .stTextInput label, .stSelectbox label, .stTextArea label, .stNumberInput label {
         color: #1a5276 !important;
         font-weight: 600 !important;
     }
     
-    /* Botões */
     .stButton > button {
         border-radius: 8px !important;
         font-weight: 600 !important;
@@ -138,7 +124,6 @@ st.markdown("""
         box-shadow: 0 4px 8px rgba(0,0,0,0.2);
     }
     
-    /* Progresso */
     .progress-wrap {
         width: 100%;
         background: #e9ecef;
@@ -154,16 +139,6 @@ st.markdown("""
         transition: width 0.3s ease;
     }
     
-    /* Cards */
-    .card {
-        padding: 0.8rem 1rem;
-        border: 1px solid #c5d5e6;
-        border-radius: 10px;
-        background: #f8fafd;
-        margin-bottom: 0.6rem;
-    }
-    
-    /* Status badges */
     .status-badge {
         padding: 8px 12px;
         border-radius: 6px;
@@ -171,12 +146,10 @@ st.markdown("""
         text-align: center;
     }
     
-    /* DROPDOWN CSS - Fundo escuro, texto branco */
     div[data-baseweb="menu"] {
         background-color: #1a1a2e !important;
         border: 1px solid #2c6b96 !important;
         border-radius: 8px !important;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.3) !important;
     }
     
     div[data-baseweb="menu"] div {
@@ -193,21 +166,6 @@ st.markdown("""
     div[data-baseweb="menu"] div[aria-selected="true"] {
         background-color: #0d6e2e !important;
         color: white !important;
-    }
-    
-    /* Scrollbar */
-    div[data-baseweb="menu"]::-webkit-scrollbar {
-        width: 8px;
-    }
-    
-    div[data-baseweb="menu"]::-webkit-scrollbar-track {
-        background: #2a2a3e;
-        border-radius: 4px;
-    }
-    
-    div[data-baseweb="menu"]::-webkit-scrollbar-thumb {
-        background: #2c6b96;
-        border-radius: 4px;
     }
     
     hr {
@@ -349,7 +307,7 @@ def salvar_historico(dados, respostas, observacoes, conclusao, analista, n_anali
 # -------------------------
 # PERGUNTAS
 # -------------------------
-def carregar_perguntas_txt(caminho):
+def carregar_perguntas_txt(caminho="perguntas.txt"):
     if not os.path.exists(caminho):
         st.error("Arquivo perguntas.txt não encontrado.")
         st.stop()
@@ -553,13 +511,12 @@ def render_progresso(preenchidas, total, pct, destino):
     """
     destino.markdown(html, unsafe_allow_html=True)
 
+
 def inicializar_estados():
     if "dados_antigos" not in st.session_state:
         st.session_state["dados_antigos"] = None
-    
     if "etapa" not in st.session_state:
         st.session_state["etapa"] = "1. Protocolo"
-    
     if "protocolo" not in st.session_state:
         st.session_state["protocolo"] = ""
     if "tipo" not in st.session_state:
@@ -581,9 +538,7 @@ def inicializar_estados():
     if "pendencias_manuais" not in st.session_state:
         st.session_state["pendencias_manuais"] = {}
 
-# -------------------------
-# INICIALIZAÇÃO
-# -------------------------
+
 inicializar_estados()
 
 # -------------------------
@@ -592,18 +547,272 @@ inicializar_estados()
 st.title("📐 Proanalisis v1.3")
 st.caption("Análise urbanística padronizada com geração de parecer técnico")
 
-etapas = [
-    "1. Protocolo",
-    "2. Analista",
-    "3. Análise",
-    "4. Revisão",
-    "5. Gerar parecer"
-]
+etapas = ["1. Protocolo", "2. Analista", "3. Análise", "4. Revisão", "5. Gerar parecer"]
 
 etapa_atual = st.sidebar.radio("📋 Etapas", etapas, index=etapas.index(st.session_state["etapa"]))
 if etapa_atual != st.session_state["etapa"]:
     st.session_state["etapa"] = etapa_atual
     st.rerun()
 
-# [CONTINUA COM O RESTO DO SEU CÓDIGO - ETAPAS 1, 2, 3, 4, 5]
-# ... mantenha o restante do seu código existente ...
+# -------------------------
+# ETAPA 1 - PROTOCOLO
+# -------------------------
+if st.session_state["etapa"] == "1. Protocolo":
+    st.header("📋 Dados do protocolo")
+
+    protocolo = st.text_input("N° Protocolo", value=st.session_state["protocolo"], key="protocolo_input")
+    if protocolo != st.session_state["protocolo"]:
+        st.session_state["protocolo"] = protocolo
+
+    st.subheader("🏢 Dados do empreendimento")
+    
+    tipo = st.selectbox("Tipo do Empreendimento", ["Loteamento", "Condomínio fechado de lotes"], 
+                        index=0 if st.session_state["tipo"] == "Loteamento" else 1, key="tipo_select")
+    st.session_state["tipo"] = tipo
+    
+    interessado = st.text_input("Requerente", value=st.session_state["interessado"], key="interessado_input")
+    st.session_state["interessado"] = interessado
+    
+    n_lotes = st.number_input("Número de Lotes", min_value=1, value=st.session_state["n_lotes"], key="n_lotes_input")
+    st.session_state["n_lotes"] = n_lotes
+    
+    matriculas = st.text_area("Matrícula(s) do Empreendimento", value=st.session_state["matriculas"], 
+                               key="matriculas_input", placeholder="Digite a(s) matrícula(s) separadas por vírgula")
+    st.session_state["matriculas"] = matriculas
+
+    st.markdown("---")
+    
+    if st.session_state["protocolo"]:
+        ultima = carregar_ultima_analise(st.session_state["protocolo"])
+        if ultima:
+            st.info(f"📋 Última análise encontrada: AN{ultima['n_analise']}")
+            if st.button("▶️ Continuar análise", use_container_width=True):
+                st.session_state["dados_antigos"] = ultima
+                st.session_state["tipo"] = ultima["dados"].get("tipo", "Loteamento")
+                st.session_state["interessado"] = ultima["dados"].get("interessado", "")
+                st.session_state["n_lotes"] = int(ultima["dados"].get("n_lotes", 1))
+                st.session_state["matriculas"] = ultima["dados"].get("matriculas", "")
+                st.session_state["etapa"] = "2. Analista"
+                st.rerun()
+            if st.button("➕ Iniciar nova análise", use_container_width=True):
+                st.session_state["dados_antigos"] = None
+                st.session_state["etapa"] = "2. Analista"
+                st.rerun()
+        else:
+            st.success("✅ Nenhum histórico encontrado para este protocolo.")
+            if st.button("Prosseguir →", use_container_width=True, type="primary"):
+                st.session_state["etapa"] = "2. Analista"
+                st.rerun()
+    else:
+        st.warning("⚠️ Informe o número do protocolo para continuar.")
+
+# -------------------------
+# ETAPA 2 - ANALISTA
+# -------------------------
+elif st.session_state["etapa"] == "2. Analista":
+    st.header("👤 Dados do analista")
+    
+    st.info(f"📌 Protocolo: **{st.session_state['protocolo']}**")
+
+    analista = st.text_input("Nome do Analista", value=st.session_state["analista"], key="analista_input")
+    st.session_state["analista"] = analista
+    
+    matricula_analista = st.text_input("Matrícula do Analista", value=st.session_state["matricula_analista"], key="matricula_analista_input")
+    st.session_state["matricula_analista"] = matricula_analista
+    
+    setor = st.text_input("Setor", value=st.session_state["setor"], key="setor_input")
+    st.session_state["setor"] = setor
+    
+    n_analise_sugerida = sugerir_proxima_analise(st.session_state["protocolo"]) if st.session_state["protocolo"] else "1"
+    if not st.session_state["n_analise"]:
+        st.session_state["n_analise"] = n_analise_sugerida
+    
+    n_analise = st.text_input("Nº da Análise", value=st.session_state["n_analise"], key="n_analise_input")
+    st.session_state["n_analise"] = n_analise
+
+    col1, col2 = st.columns(2)
+    with col1:
+        if st.button("← Voltar", use_container_width=True):
+            st.session_state["etapa"] = "1. Protocolo"
+            st.rerun()
+    with col2:
+        if st.button("Prosseguir →", use_container_width=True, type="primary"):
+            if st.session_state["analista"] and st.session_state["n_analise"]:
+                st.session_state["etapa"] = "3. Análise"
+                st.rerun()
+            else:
+                st.error("⚠️ Preencha todos os campos")
+
+# -------------------------
+# ETAPA 3 - ANÁLISE
+# -------------------------
+elif st.session_state["etapa"] == "3. Análise":
+    st.header("🔍 Análise técnica")
+    st.info(f"📌 Protocolo: **{st.session_state['protocolo']}** | Analista: **{st.session_state['analista']}**")
+
+    respostas = {}
+    observacoes = {}
+    pendencias_manuais = st.session_state.get("pendencias_manuais", {})
+    inconformes_sidebar = []
+
+    for grupo in sorted(set(p["grupo"] for p in perguntas)):
+        with st.expander(f"📁 {grupo}", expanded=False):
+            for p in [p for p in perguntas if p["grupo"] == grupo]:
+                pid = p["id"]
+                chave_resp = f"resp_{pid}"
+                chave_obs = f"obs_{pid}"
+
+                if chave_resp not in st.session_state:
+                    valor_padrao = st.session_state["dados_antigos"]["respostas"].get(pid) if st.session_state["dados_antigos"] else "Selecione..."
+                    st.session_state[chave_resp] = valor_padrao if valor_padrao in p["opcoes"] else "Selecione..."
+                if chave_obs not in st.session_state:
+                    st.session_state[chave_obs] = st.session_state["dados_antigos"]["observacoes"].get(pid, "") if st.session_state["dados_antigos"] else ""
+
+                opcoes = ["Selecione..."] + p["opcoes"]
+                
+                col1, col2 = st.columns([3, 1])
+                with col1:
+                    resposta = st.selectbox(p["pergunta"], opcoes, key=chave_resp)
+                    respostas[pid] = resposta
+                with col2:
+                    status = resumo_status_pergunta(p, resposta)
+                    if status == "inconforme":
+                        st.markdown("⛔ **INCONFORME**")
+                        inconformes_sidebar.append(p["pergunta"])
+                    elif status == "conforme":
+                        st.markdown("✅ **CONFORME**")
+                    elif status == "na":
+                        st.markdown("ℹ️ **NÃO SE ENQUADRA**")
+                    else:
+                        st.markdown("⏳ **PENDENTE**")
+                
+                obs = st.text_area("Observação", key=chave_obs, height=68)
+                observacoes[pid] = obs
+                st.markdown("---")
+            
+            # Inconformidades diversas
+            st.markdown("### 📝 Inconformidades Diversas")
+            if grupo not in pendencias_manuais:
+                pendencias_manuais[grupo] = []
+            
+            for i, pendencia in enumerate(pendencias_manuais[grupo]):
+                if pendencia:
+                    col_p, col_b = st.columns([10, 1])
+                    with col_p:
+                        st.markdown(f"📌 {pendencia}")
+                    with col_b:
+                        if st.button("🗑️", key=f"del_{grupo}_{i}"):
+                            pendencias_manuais[grupo].pop(i)
+                            st.rerun()
+            
+            if st.button(f"+ Adicionar", key=f"add_{grupo}"):
+                pendencias_manuais[grupo].append("")
+                st.rerun()
+            
+            if pendencias_manuais[grupo] and not pendencias_manuais[grupo][-1]:
+                nova = st.text_area("Nova inconformidade", key=f"new_{grupo}", height=68)
+                if nova:
+                    pendencias_manuais[grupo][-1] = nova
+                    st.rerun()
+
+    st.session_state["pendencias_manuais"] = pendencias_manuais
+    preenchidas, total, pct = progresso_percentual(respostas)
+    render_progresso(preenchidas, total, pct, st)
+
+    col1, col2 = st.columns(2)
+    with col1:
+        if st.button("← Voltar", use_container_width=True):
+            st.session_state["etapa"] = "2. Analista"
+            st.rerun()
+    with col2:
+        if st.button("Prosseguir →", use_container_width=True, type="primary"):
+            st.session_state["respostas_temp"] = respostas
+            st.session_state["observacoes_temp"] = observacoes
+            st.session_state["etapa"] = "4. Revisão"
+            st.rerun()
+
+# -------------------------
+# ETAPA 4 - REVISÃO
+# -------------------------
+elif st.session_state["etapa"] == "4. Revisão":
+    st.header("📋 Revisão da análise")
+    
+    respostas = st.session_state.get("respostas_temp", {})
+    observacoes = st.session_state.get("observacoes_temp", {})
+    pendencias_manuais = st.session_state.get("pendencias_manuais", {})
+    
+    preenchidas, total, pct = progresso_percentual(respostas)
+    render_progresso(preenchidas, total, pct, st)
+    
+    conclusao = definir_conclusao(respostas, pendencias_manuais)
+    
+    st.subheader("📌 Resumo")
+    st.write(f"**Protocolo:** {st.session_state['protocolo']}")
+    st.write(f"**Requerente:** {st.session_state['interessado']}")
+    
+    if conclusao == "FAVORÁVEL":
+        st.success(f"✅ Conclusão: {conclusao}")
+    else:
+        st.error(f"❌ Conclusão: {conclusao}")
+    
+    col1, col2 = st.columns(2)
+    with col1:
+        if st.button("← Voltar", use_container_width=True):
+            st.session_state["etapa"] = "3. Análise"
+            st.rerun()
+    with col2:
+        if st.button("Gerar Parecer →", use_container_width=True, type="primary"):
+            st.session_state["etapa"] = "5. Gerar parecer"
+            st.rerun()
+
+# -------------------------
+# ETAPA 5 - GERAR PARECER
+# -------------------------
+elif st.session_state["etapa"] == "5. Gerar parecer":
+    st.header("📄 Geração do parecer")
+    
+    respostas = st.session_state.get("respostas_temp", {})
+    observacoes = st.session_state.get("observacoes_temp", {})
+    pendencias_manuais = st.session_state.get("pendencias_manuais", {})
+    
+    dados = {
+        "protocolo": st.session_state.get("protocolo", ""),
+        "tipo": st.session_state.get("tipo", ""),
+        "interessado": st.session_state.get("interessado", ""),
+        "n_lotes": st.session_state.get("n_lotes", 1),
+        "matriculas": st.session_state.get("matriculas", "")
+    }
+    
+    conclusao = definir_conclusao(respostas, pendencias_manuais)
+    
+    st.write(f"**Protocolo:** {dados['protocolo']}")
+    st.write(f"**Conclusão:** {conclusao}")
+    
+    if st.button("📄 Gerar Parecer Técnico", use_container_width=True, type="primary"):
+        if not dados["protocolo"]:
+            st.error("Protocolo não informado")
+        elif not st.session_state.get("analista"):
+            st.error("Analista não informado")
+        elif not os.path.exists("modelo_parecer.docx"):
+            st.error("Arquivo modelo_parecer.docx não encontrado")
+        else:
+            try:
+                arquivo = gerar_docx(
+                    dados=dados, respostas=respostas, observacoes=observacoes,
+                    conclusao=conclusao, analista=st.session_state["analista"],
+                    matricula=st.session_state["matricula_analista"], setor=st.session_state["setor"],
+                    n_analise=st.session_state["n_analise"], pendencias_manuais=pendencias_manuais
+                )
+                
+                salvar_historico(dados, respostas, observacoes, conclusao, st.session_state["analista"],
+                                st.session_state["n_analise"], arquivo, pendencias_manuais)
+                
+                nome = f"PU_{dados['protocolo'].replace('/', '-')}_AN{st.session_state['n_analise']}.docx"
+                st.success("✅ Parecer gerado!")
+                st.download_button("⬇️ Baixar", data=arquivo, file_name=nome, use_container_width=True)
+            except Exception as e:
+                st.error(f"Erro: {e}")
+
+    if st.button("← Voltar", use_container_width=True):
+        st.session_state["etapa"] = "4. Revisão"
+        st.rerun()
